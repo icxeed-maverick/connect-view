@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phonebook Extension</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f4f6f9;
+      color: #1a2332;
+      font-size: 13px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      background: #0f1f2e;
+      padding: 14px 16px 0;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 7px 10px;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .search-bar input {
+      background: none;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      flex: 1;
+      letter-spacing: 0.04em;
+    }
+    .search-bar input::placeholder { color: rgba(255,255,255,0.35); }
+
+    .profile-section {
+      padding: 16px 16px 0;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1a6ef5, #0d4db8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f1f2e;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .profile-id {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #8a97a8;
+    }
+
+    .badge-associated {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #eaf7f0;
+      color: #1a8a52;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 20px;
+      border: 1px solid #b8ecd3;
+    }
+    .badge-associated::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #1a8a52;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .field-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f4;
+    }
+    .field-item:nth-child(odd) { padding-right: 12px; }
+    .field-item:nth-child(even) { padding-left: 12px; border-left: 1px solid #edf0f4; }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8a97a8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .field-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f1f2e;
+      line-height: 1.4;
+      font-family: 'DM Mono', monospace;
+    }
+    .field-value.email {
+      color: #1a6ef5;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .tab-bar {
+      display: flex;
+      border-bottom: 2px solid #edf0f4;
+      background: #fff;
+      padding: 0 16px;
+    }
+    .tab {
+      padding: 11px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a6ef5;
+      border-bottom: 2px solid #1a6ef5;
+      margin-bottom: -2px;
+      letter-spacing: 0.01em;
+    }
+
+    .tab-content {
+      padding: 14px 16px;
+      flex: 1;
+    }
+
+    .info-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f4;
+    }
+    .info-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8a97a8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .info-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f1f2e;
+      font-family: 'DM Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="header-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Phonebook Extension
+      </div>
+    </div>
+    <div class="search-bar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="+61.XXXXXXXXXX" />
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <div class="profile-header">
+      <div class="profile-identity">
+        <div class="avatar">AF</div>
+        <div>
+          <div class="profile-name">ABP Facilities &amp; OHS</div>
+          <div class="profile-id">5611cf...</div>
+        </div>
+      </div>
+      <div class="badge-associated">Associated</div>
+    </div>
+
+    <div class="fields-grid">
+      <div class="field-item">
+        <div class="field-label">Full name</div>
+        <div class="field-value">ABP Facilities &amp; OHS</div>
+      </div>
+      <div class="field-item">
+        <div class="field-label">Account number</div>
+        <div class="field-value">abp-facilities</div>
+      </div>
+      <div class="field-item">
+        <div class="field-label">Email address</div>
+        <div class="field-value email">abp-facilities@unimelb.edu.au</div>
+      </div>
+      <div class="field-item">
+        <div class="field-label">Additional info</div>
+        <div class="field-value">Group: Shared Mailbox</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab">More information</div>
+  </div>
+
+  <div class="tab-content">
+    <div class="info-item">
+      <div class="info-label">Business phone number</div>
+      <div class="info-value">+61.XXXXXXXXXX</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
